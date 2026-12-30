@@ -50,7 +50,14 @@ jobs:
           # Убираем невидимую пустую ссылку внизу
           html = html.replace("<a href=\"http://donationalerts.ru\"></a>", "")
 
+          # Обозначаем, что это зеркало
+          html = html.replace("<title>Правила канала Crestbook</title>", "<title>Правила канала Crestbook (зеркало)</title>")
+          mirror_note = "<div style=\"text-align:center; font-family:Georgia,serif; font-size:13px; color:#D0E4F2; padding:8px;\">Резервная копия (зеркало) страницы правил crestbook.com • Обновляется автоматически</div></body>"
+          html = html.replace("</body>", mirror_note)
+
           with open("index.html", "w", encoding="utf-8") as f:
+              f.write(html)
+          with open("rules.html", "w", encoding="utf-8") as f:
               f.write(html)
           '
 
@@ -58,5 +65,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@github.com"
-          git add index.html
+          git add index.html rules.html
           git diff --staged --quiet || (git commit -m "Автообновление правил с оригинала" && git push)
